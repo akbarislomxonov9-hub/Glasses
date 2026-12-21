@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+:root {
+  --stage: #E4E8EC;
+  --line: #C2C8CE;
+  --soft: #8EA8BE;
+  --accent: #334B61;
+  --ink: #252B31;
+  --dark: #12171C;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--stage);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#bg,
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#bg {
+  z-index: 0;
+  pointer-events: none;
+}
+
+#gl {
+  z-index: 1;
+  touch-action: pan-y;
+}
+
+#gl.free {
+  touch-action: none;
+  cursor: grab;
+}
+
+#gl.free.hot {
+  cursor: pointer;
+}
+
+#gl.free.drag {
+  cursor: grabbing;
+}
+
+#shadow {
+  position: fixed;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(37, 43, 49, 0.16), transparent);
+  opacity: 0;
+  will-change: opacity;
+}
+
+#pill {
+  position: fixed;
+  top: 26px;
+  right: 28px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-radius: 999px;
+  box-shadow:
+    0 1px 2px rgba(18, 23, 28, 0.06),
+    0 6px 22px rgba(18, 23, 28, 0.06);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+#pill button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+#pill .plus {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(18, 23, 28, 0.12);
+  margin-right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#pill .plus svg {
+  width: 12px;
+  height: 12px;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#pill .plus.on svg {
+  transform: rotate(45deg);
+}
+
+#pill .toggle {
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+#pill .toggle.on {
+  background: rgba(51, 75, 97, 0.1);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+#pill .seg {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 6px;
+  padding-left: 6px;
+}
+
+#pill .seg button {
+  padding: 7px 11px;
+  border-radius: 999px;
+}
+
+#pill .seg button.on {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+#minus {
+  position: fixed;
+  bottom: 7vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: #ffffff;
+  box-shadow:
+    0 1px 3px rgba(18, 23, 28, 0.12),
+    0 6px 18px rgba(18, 23, 28, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+#minus svg {
+  width: 12px;
+  height: 12px;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+#focus {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+#focus .name {
+  position: fixed;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+#focus .row {
+  position: fixed;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  pointer-events: none;
+}
+
+#focus .price {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+#focus .buy {
+  appearance: none;
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1;
+  border-radius: 999px;
+  padding: 9px 22px;
+  cursor: pointer;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#focus[data-active='1'] .buy {
+  pointer-events: auto;
+}
+
+#focus .buy:hover {
+  opacity: 0.92;
+}
+
+#focus .buy:active {
+  transform: scale(0.97);
+}
+
+#hoverTag {
+  position: fixed;
+  z-index: 4;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: rgba(37, 43, 49, 0.55);
+  pointer-events: none;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  will-change: opacity;
+}
+
+#close {
+  position: fixed;
+  z-index: 5;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+#close svg {
+  width: 10px;
+  height: 10px;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.sec {
+  height: 100vh;
+  width: 100%;
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  #pill {
+    top: 14px;
+    right: 50%;
+    transform: translateX(50%);
+    font-size: 11px;
+    gap: 0;
+    padding: 4px;
+  }
+
+  #pill .plus {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    margin-right: 2px;
+  }
+
+  #pill .toggle,
+  #pill .seg button {
+    padding: 6px 8px;
+  }
+
+  #pill .seg {
+    margin-left: 2px;
+    padding-left: 2px;
+  }
+
+  #focus .row {
+    gap: 28px;
+  }
+
+  #focus .name,
+  #focus .price {
+    font-size: 14px;
+  }
+}

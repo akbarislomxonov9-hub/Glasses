@@ -1,0 +1,6 @@
+{
+  "name": "Lumen Optics — Sunglasses",
+  "description": "An interactive lens-grid sunglasses catalogue where 80 product cut-outs sit on an infinite flat lattice with sphere lens, free-pan canvas grid, and focus states.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
